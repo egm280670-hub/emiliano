@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mejores perfumes para este verano 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #fffaf1;
+      --sand: #f3e6cf;
+      --sun: #ffb86c;
+      --coral: #ff7a59;
+      --sea: #2b7a78;
+      --deep: #163a5f;
+      --card: #fffefb;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #eadbc6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(255,184,108,0.45), transparent 26%),
+        linear-gradient(180deg, #fff7eb 0%, #fffaf1 42%, #eef7f7 100%);
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 88vh;
+      padding: 34px 20px 50px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-shell {
+      width: min(1240px, 94%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-left {
+      background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,248,239,0.94));
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: 0 22px 60px rgba(22,58,95,0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(255,184,108,0.35), transparent 68%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,184,108,0.18);
+      color: var(--deep);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 4vw, 4.6rem);
+      line-height: 0.96;
+      color: var(--deep);
+      max-width: 10ch;
+    }
+
+    .hero-left p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #334155;
+      max-width: 60ch;
+      margin: 0 0 22px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tags span,
+    .pill {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--deep);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .mini-card h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-card p {
+      margin: 10px 0 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--deep);
+      line-height: 1.15;
+    }
+
+    .hero-right {
+      background: linear-gradient(180deg, #183859 0%, #204d73 55%, #2b7a78 100%);
+      border-radius: 34px;
+      padding: 26px;
+      color: white;
+      box-shadow: 0 22px 60px rgba(22,58,95,0.18);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -50px auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-right h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .winner {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      padding: 22px;
+      backdrop-filter: blur(4px);
+    }
+
+    .winner .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #ffe7c7;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .winner h3 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+
+    .winner p {
+      margin: 0 0 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.94);
+    }
+
+    .winner-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .winner-stats span {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.12);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .section {
+      width: min(1240px, 94%);
+      margin: 0 auto 26px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2vw, 2.2rem);
+      color: var(--deep);
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+      line-height: 1.65;
+    }
+
+    .perfume-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .perfume-card {
+      grid-column: span 4;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 16px 42px rgba(22,58,95,0.06);
+      display: grid;
+      gap: 14px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .topline h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--deep);
+      line-height: 1.2;
+    }
+
+    .score {
+      min-width: 66px;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9e66, #ff7a59);
+      color: white;
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .perfume-card p {
+      margin: 0;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .note-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .note-row span {
+      background: #fff6ec;
+      color: #a14d1f;
+      border: 1px solid #f3d7b7;
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f1e6d4;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--sun), var(--coral));
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: 0 16px 42px rgba(22,58,95,0.06);
+    }
+
+    .panel h3 {
+      margin: 0 0 16px;
+      color: var(--deep);
+      font-size: 1.2rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 360px;
+    }
+
+    .tips {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tip {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fffaf3;
+    }
+
+    .tip strong {
+      display: block;
+      color: var(--deep);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .tip span {
+      color: #334155;
+      line-height: 1.65;
+      display: block;
+    }
+
+    .footer {
+      width: min(1240px, 94%);
+      margin: 0 auto 34px;
+      background: linear-gradient(140deg, #fff, #fff8ed);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      color: #334155;
+    }
+
+    .footer h3 {
+      margin: 0 0 6px;
+      color: var(--deep);
+    }
+
+    .footer p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .footer-badge {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #183859;
+      color: white;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-shell,
+      .layout-two {
+        grid-template-columns: 1fr;
+      }
+
+      .perfume-card {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: auto;
+        padding-top: 22px;
+      }
+
+      .hero-left,
+      .hero-right,
+      .panel,
+      .perfume-card,
+      .footer {
+        border-radius: 24px;
+      }
+
+      .hero-left {
+        padding: 24px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .perfume-card {
+        grid-column: span 12;
+      }
+
+      .section-title,
+      .footer {
+        grid-template-columns: 1fr;
+        display: grid;
+        align-items: start;
+      }
+
+      .chart-wrap {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        max-width: none;
+      }
+
+      .hero-left,
+      .hero-right,
+      .panel,
+      .perfume-card,
+      .footer {
+        padding: 18px;
+      }
+
+      .winner h3 {
+        font-size: 1.55rem;
+      }
+
+      .chart-wrap {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-shell">
+      <section class="hero-left">
+        <div class="eyebrow">Verano 2026 • Dashboard responsivo</div>
+        <h1>Mejores perfumes para este verano 2026</h1>
+        <p>
+          Esta página web presenta una selección curada de perfumes ideales para clima cálido, con una visualización moderna y adaptable a celular, tablet y computadora. El diseño es completamente diferente al proyecto anterior: aquí el estilo es más editorial, veraniego y tipo revista digital.
+        </p>
+        <div class="hero-tags">
+          <span>Cítricos</span>
+          <span>Marinos</span>
+          <span>Frutales</span>
+          <span>Unisex</span>
+          <span>Fresh luxury</span>
+        </div>
+        <div class="hero-grid">
+          <div class="mini-card">
+            <h3>Perfumes comparados</h3>
+            <p>6</p>
+          </div>
+          <div class="mini-card">
+            <h3>Vibe dominante</h3>
+            <p>Fresh citrus</p>
+          </div>
+          <div class="mini-card">
+            <h3>Mejor balance</h3>
+            <p>Wood Sage & Sea Salt</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hero-right">
+        <h2>Selección destacada</h2>
+        <div class="winner">
+          <div class="badge">Top pick verano</div>
+          <h3>Jo Malone London<br>Wood Sage &amp; Sea Salt</h3>
+          <p>
+            Una opción fresca, marina y muy fácil de usar en calor. Funciona bien como perfume de diario y encaja perfecto con la idea de un verano limpio, ligero y elegante.
+          </p>
+          <div class="winner-stats">
+            <span>Frescura 9.5/10</span>
+            <span>Versatilidad 9/10</span>
+            <span>Estilo costero</span>
+          </div>
+        </div>
+        <div class="winner-stats" style="position:relative;z-index:1;">
+          <span>Tema libre</span>
+          <span>Diseño adaptativo</span>
+          <span>Visualización de datos</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-title">
+        <h2>Selección recomendada</h2>
+        <p>
+          Los puntajes de frescura, duración y versatilidad son comparativos para fines visuales. Sirven para mostrar datos de forma clara y atractiva dentro del proyecto.
+        </p>
+      </div>
+
+      <div class="perfume-grid">
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>Jo Malone London<br>Wood Sage &amp; Sea Salt</h3>
+            <div class="score">9.4</div>
+          </div>
+          <p>Perfume con vibra marina y limpia. Muy buena opción si quieres algo fresco, elegante y fácil de usar durante el día.</p>
+          <div class="note-row">
+            <span>sal marina</span>
+            <span>salvia</span>
+            <span>madera suave</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>95%</span></div>
+              <div class="track"><div class="fill" style="width:95%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>72%</span></div>
+              <div class="track"><div class="fill" style="width:72%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>92%</span></div>
+              <div class="track"><div class="fill" style="width:92%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>Phlur<br>Tangerine Boy</h3>
+            <div class="score">9.1</div>
+          </div>
+          <p>Perfil cítrico y frutal con mucha energía. Ideal para quienes buscan un aroma brillante y moderno para tardes soleadas.</p>
+          <div class="note-row">
+            <span>mandarina</span>
+            <span>jengibre</span>
+            <span>ámbar ligero</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>93%</span></div>
+              <div class="track"><div class="fill" style="width:93%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>74%</span></div>
+              <div class="track"><div class="fill" style="width:74%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>84%</span></div>
+              <div class="track"><div class="fill" style="width:84%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>By Rosie Jane<br>Matilda</h3>
+            <div class="score">8.9</div>
+          </div>
+          <p>Más frutal y aireado, con una vibra dulce pero ligera. Muy buena para calor porque la nota de maracuyá brilla más en clima cálido.</p>
+          <div class="note-row">
+            <span>maracuyá</span>
+            <span>merengue</span>
+            <span>musk dorado</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>86%</span></div>
+              <div class="track"><div class="fill" style="width:86%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>78%</span></div>
+              <div class="track"><div class="fill" style="width:78%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>82%</span></div>
+              <div class="track"><div class="fill" style="width:82%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>YSL Beauty<br>Libre Berry Crush</h3>
+            <div class="score">8.8</div>
+          </div>
+          <p>Una opción más frutal y sofisticada, con un perfil brillante que se siente moderno. Sirve si quieres algo más llamativo sin perder frescura.</p>
+          <div class="note-row">
+            <span>frambuesa</span>
+            <span>coco</span>
+            <span>floral fougère</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>83%</span></div>
+              <div class="track"><div class="fill" style="width:83%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>82%</span></div>
+              <div class="track"><div class="fill" style="width:82%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>79%</span></div>
+              <div class="track"><div class="fill" style="width:79%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>Henry Rose<br>Windows Down</h3>
+            <div class="score">8.7</div>
+          </div>
+          <p>Perfil cítrico limpio con sensación de aire fresco. Es ideal si quieres una firma ligera y luminosa para uso diario en verano.</p>
+          <div class="note-row">
+            <span>cítricos</span>
+            <span>té</span>
+            <span>almizcle limpio</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>91%</span></div>
+              <div class="track"><div class="fill" style="width:91%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>69%</span></div>
+              <div class="track"><div class="fill" style="width:69%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>85%</span></div>
+              <div class="track"><div class="fill" style="width:85%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="perfume-card">
+          <div class="topline">
+            <h3>Parfums de Marly<br>Castley</h3>
+            <div class="score">8.9</div>
+          </div>
+          <p>Una alternativa con vibra más masculina y elegante. Destaca como perfume veraniego para quien quiere algo refinado y con presencia.</p>
+          <div class="note-row">
+            <span>cítrico</span>
+            <span>amaderado</span>
+            <span>lujoso</span>
+          </div>
+          <div class="bars">
+            <div class="bar">
+              <div class="bar-head"><span>Frescura</span><span>88%</span></div>
+              <div class="track"><div class="fill" style="width:88%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Duración</span><span>84%</span></div>
+              <div class="track"><div class="fill" style="width:84%"></div></div>
+            </div>
+            <div class="bar">
+              <div class="bar-head"><span>Versatilidad</span><span>80%</span></div>
+              <div class="track"><div class="fill" style="width:80%"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section layout-two">
+      <article class="panel">
+        <h3>Comparativa de frescura</h3>
+        <div class="chart-wrap">
+          <canvas id="freshChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Notas y tendencias del verano 2026</h3>
+        <div class="tips">
+          <div class="tip">
+            <strong>1. Cítricos y marinos</strong>
+            <span>Funcionan muy bien en calor porque se sienten más limpios, ligeros y brillantes.</span>
+          </div>
+          <div class="tip">
+            <strong>2. Frutales modernos</strong>
+            <span>Berry notes y frutas luminosas están muy presentes en las tendencias de fragancia de 2026.</span>
+          </div>
+          <div class="tip">
+            <strong>3. “Endless summer”</strong>
+            <span>La idea de usar perfumes veraniegos todo el año sigue fuerte, sobre todo con perfiles frescos y soleados.</span>
+          </div>
+          <div class="tip">
+            <strong>4. Página responsiva</strong>
+            <span>En computadora aparecen varias columnas; en tablet baja el número de columnas y en celular todo se acomoda en una sola.</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section layout-two">
+      <article class="panel">
+        <h3>Radar de estilo</h3>
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Distribución por familia olfativa</h3>
+        <div class="chart-wrap">
+          <canvas id="donutChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer">
+      <div>
+        <h3>Conclusión</h3>
+        <p>
+          Este proyecto muestra una visualización de datos con temática libre, usando un diseño totalmente distinto al anterior. Se aplican recursos de diseño responsivo y adaptativo para que el contenido y las gráficas se vean bien en cualquier dispositivo.
+        </p>
+      </div>
+      <div class="footer-badge">HTML + CSS + JS<br>Chart.js</div>
+    </section>
+  </main>
+
+  <script>
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            boxWidth: 14,
+            padding: 14
+          }
+        }
+      }
+    };
+
+    new Chart(document.getElementById('freshChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Wood Sage & Sea Salt',
+          'Tangerine Boy',
+          'Matilda',
+          'Libre Berry Crush',
+          'Windows Down',
+          'Castley'
+        ],
+        datasets: [{
+          label: 'Nivel de frescura',
+          data: [95, 93, 86, 83, 91, 88],
+          backgroundColor: [
+            'rgba(255, 122, 89, 0.82)',
+            'rgba(255, 184, 108, 0.82)',
+            'rgba(43, 122, 120, 0.82)',
+            'rgba(22, 58, 95, 0.82)',
+            'rgba(88, 165, 155, 0.82)',
+            'rgba(205, 127, 50, 0.82)'
+          ],
+          borderRadius: 14
+        }]
+      },
+      options: {
+        ...commonOptions,
+        indexAxis: 'y',
+        scales: {
+          x: {
+            suggestedMax: 100,
+            grid: { color: 'rgba(22,58,95,0.08)' }
+          },
+          y: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: ['Frescura', 'Duración', 'Proyección', 'Elegancia', 'Uso diario', 'Vibe verano'],
+        datasets: [
+          {
+            label: 'Wood Sage & Sea Salt',
+            data: [9.5, 7.2, 6.8, 8.9, 9.2, 9.7],
+            backgroundColor: 'rgba(255, 122, 89, 0.14)',
+            borderColor: 'rgba(255, 122, 89, 0.95)',
+            pointBackgroundColor: 'rgba(255, 122, 89, 0.95)'
+          },
+          {
+            label: 'Tangerine Boy',
+            data: [9.3, 7.4, 7.6, 8.1, 8.4, 9.2],
+            backgroundColor: 'rgba(43, 122, 120, 0.12)',
+            borderColor: 'rgba(43, 122, 120, 0.95)',
+            pointBackgroundColor: 'rgba(43, 122, 120, 0.95)'
+          },
+          {
+            label: 'Castley',
+            data: [8.8, 8.4, 8.1, 9.1, 8.0, 8.5],
+            backgroundColor: 'rgba(22, 58, 95, 0.11)',
+            borderColor: 'rgba(22, 58, 95, 0.95)',
+            pointBackgroundColor: 'rgba(22, 58, 95, 0.95)'
+          }
+        ]
+      },
+      options: commonOptions
+    });
+
+    new Chart(document.getElementById('donutChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Cítricos', 'Marinos', 'Frutales', 'Amaderados', 'Musk limpio'],
+        datasets: [{
+          data: [28, 18, 22, 16, 16],
+          backgroundColor: [
+            'rgba(255, 184, 108, 0.9)',
+            'rgba(43, 122, 120, 0.9)',
+            'rgba(255, 122, 89, 0.9)',
+            'rgba(22, 58, 95, 0.9)',
+            'rgba(123, 156, 163, 0.9)'
+          ]
+        }]
+      },
+      options: commonOptions
+    });
+  </script>
+</body>
+</html>
